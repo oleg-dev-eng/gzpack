@@ -5,3 +5,6 @@ dist/
 *.so
 *.deb
 debian/
+test.txt
+test.gz
+test.out
