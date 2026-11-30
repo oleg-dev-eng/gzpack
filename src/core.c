@@ -51,3 +51,4 @@ uint32_t gz_crc32(const uint8_t *data, size_t len)
 {
     return (uint32_t)crc32(0L, data, (uInt)len);
 }
+// Модуль ядра готов
