@@ -1,0 +1,6 @@
+build-essential
+cmake
+pkgconf
+zlib1g-dev
+dpkg-dev
+lintian

@@ -1,0 +1,20 @@
+cmake_minimum_required(VERSION 3.20)
+file(STRINGS VERSION APP_VERSION LIMIT_COUNT 1)
+project(gzpack VERSION ${APP_VERSION} LANGUAGES C)
+
+set(CMAKE_C_STANDARD 11)
+set(CMAKE_C_STANDARD_REQUIRED ON)
+add_compile_options(-Wall -Wextra -Wpedantic)
+
+find_package(ZLIB REQUIRED)
+
+add_library(gzcore STATIC src/core.c)
+target_include_directories(gzcore PUBLIC src)
+target_link_libraries(gzcore PUBLIC ZLIB::ZLIB)
+
+add_executable(gzpack src/main.c)
+target_compile_definitions(gzpack PRIVATE APP_VERSION="${PROJECT_VERSION}")
+target_link_libraries(gzpack PRIVATE gzcore)
+
+install(TARGETS gzpack RUNTIME DESTINATION bin)
+install(FILES packaging/gzpack.conf DESTINATION /etc/gzpack)

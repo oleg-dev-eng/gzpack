@@ -1,0 +1,7 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: gzpack
+Source: https://github.com/ВАШ_ЛОГИН/gzpack
+
+Files: *
+Copyright: 2026 Oleg <oleg@example.com>
+License: MIT

@@ -1,0 +1,9 @@
+Package: gzpack
+Version: @VERSION@
+Section: utils
+Priority: optional
+Architecture: @ARCH@
+Depends: @DEPENDS@
+Maintainer: Oleg <oleg@example.com>
+Description: gzip compression utility
+ Compresses files with zlib and prints CRC32 checksums.
