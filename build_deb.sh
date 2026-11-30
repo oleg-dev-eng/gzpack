@@ -32,3 +32,4 @@ install -m 0644 packaging/copyright "$ROOT/usr/share/doc/$NAME/copyright"
 gzip -9n -c packaging/changelog > "$ROOT/usr/share/doc/$NAME/changelog.gz"
 
 dpkg-deb --root-owner-group --build "$ROOT" dist/
+# Скрипт сборки готов
