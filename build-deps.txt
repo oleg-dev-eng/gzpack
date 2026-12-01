@@ -4,3 +4,4 @@ pkgconf
 zlib1g-dev
 dpkg-dev
 lintian
+libmicrohttpd-dev
