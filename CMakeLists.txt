@@ -7,6 +7,7 @@ set(CMAKE_C_STANDARD_REQUIRED ON)
 add_compile_options(-Wall -Wextra -Wpedantic)
 
 find_package(ZLIB REQUIRED)
+find_library(MHD_LIB microhttpd)
 
 add_library(gzcore STATIC src/core.c)
 target_include_directories(gzcore PUBLIC src)
@@ -14,7 +15,7 @@ target_link_libraries(gzcore PUBLIC ZLIB::ZLIB)
 
 add_executable(gzpack src/main.c)
 target_compile_definitions(gzpack PRIVATE APP_VERSION="${PROJECT_VERSION}")
-target_link_libraries(gzpack PRIVATE gzcore)
+target_link_libraries(gzpack PRIVATE gzcore ${MHD_LIB} pthread)
 
 install(TARGETS gzpack RUNTIME DESTINATION bin)
 install(FILES packaging/gzpack.conf DESTINATION /etc/gzpack)

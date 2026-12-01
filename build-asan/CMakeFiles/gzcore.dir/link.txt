@@ -1,0 +1,2 @@
+/usr/bin/ar qc libgzcore.a CMakeFiles/gzcore.dir/src/core.c.o
+/usr/bin/ranlib libgzcore.a

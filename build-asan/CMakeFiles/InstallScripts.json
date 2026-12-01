@@ -1,0 +1,7 @@
+{
+	"InstallScripts" : 
+	[
+		"/home/Oleg/gzpack/build-asan/cmake_install.cmake"
+	],
+	"Parallel" : false
+}
