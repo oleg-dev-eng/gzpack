@@ -18,3 +18,10 @@ target_link_libraries(gzpack PRIVATE gzcore)
 
 install(TARGETS gzpack RUNTIME DESTINATION bin)
 install(FILES packaging/gzpack.conf DESTINATION /etc/gzpack)
+
+include(CTest)
+if(BUILD_TESTING)
+  add_executable(test_core tests/test_core.c)
+  target_link_libraries(test_core PRIVATE gzcore)
+  add_test(NAME core COMMAND test_core)
+endif()
