@@ -1,4 +1,4 @@
-#include "core.h"
+л#include "core.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -20,6 +20,13 @@ static enum MHD_Result answer_to_connection(void *cls, struct MHD_Connection *co
                                             const char *version, const char *upload_data,
                                             size_t *upload_data_size, void **con_cls)
 {
+    (void)cls;
+    (void)method;
+    (void)version;
+    (void)upload_data;
+    (void)upload_data_size;
+    (void)con_cls;
+
     const char *page = "OK";
     struct MHD_Response *response;
     int ret;
@@ -141,7 +148,7 @@ int main(int argc, char **argv)
         int rc = gz_decompress(in, in_len, out, &out_len);
         free(in);
         if (rc != 0) { free(out); fprintf(stderr, "gzpack: decompress failed (%d)\n", rc); return 1; }
-        
+
         out = realloc(out, out_len);
         rc = write_file(argv[3], out, out_len);
         free(out);
