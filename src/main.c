@@ -27,7 +27,7 @@ static enum MHD_Result answer_to_connection(void *cls, struct MHD_Connection *co
     (void)upload_data_size;
     (void)con_cls;
 
-    const char *page = "OK";
+    char *page = "OK"; // Убрали const для cppcheck
     struct MHD_Response *response;
     int ret;
 
@@ -149,7 +149,12 @@ int main(int argc, char **argv)
         free(in);
         if (rc != 0) { free(out); fprintf(stderr, "gzpack: decompress failed (%d)\n", rc); return 1; }
 
-        out = realloc(out, out_len);
+        // Исправление cppcheck: realloc
+        uint8_t *tmp = realloc(out, out_len);
+        if (tmp != NULL) {
+            out = tmp;
+        }
+
         rc = write_file(argv[3], out, out_len);
         free(out);
         return rc;
