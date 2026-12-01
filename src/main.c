@@ -27,11 +27,11 @@ static enum MHD_Result answer_to_connection(void *cls, struct MHD_Connection *co
     (void)upload_data_size;
     (void)con_cls;
 
-    char *page = "OK"; // Убрали const для cppcheck
     struct MHD_Response *response;
     int ret;
 
     if (strcmp(url, "/health") == 0 || strcmp(url, "/ready") == 0) {
+        const char *page = "OK"; // Переменная объявлена внутри блока
         response = MHD_create_response_from_buffer(strlen(page), (void*)page, MHD_RESPMEM_PERSISTENT);
         ret = MHD_queue_response(connection, MHD_HTTP_OK, response);
         MHD_destroy_response(response);
@@ -52,7 +52,7 @@ static enum MHD_Result answer_to_connection(void *cls, struct MHD_Connection *co
 
 static void start_server(void)
 {
-    struct MHD_Daemon *daemon;
+    const struct MHD_Daemon *daemon; // Теперь константа
     daemon = MHD_start_daemon(MHD_USE_INTERNAL_POLLING_THREAD, PORT, NULL, NULL,
                               &answer_to_connection, NULL, MHD_OPTION_END);
     if (NULL == daemon) {
@@ -149,12 +149,10 @@ int main(int argc, char **argv)
         free(in);
         if (rc != 0) { free(out); fprintf(stderr, "gzpack: decompress failed (%d)\n", rc); return 1; }
 
-        // Исправление cppcheck: realloc
         uint8_t *tmp = realloc(out, out_len);
         if (tmp != NULL) {
             out = tmp;
         }
-
         rc = write_file(argv[3], out, out_len);
         free(out);
         return rc;
