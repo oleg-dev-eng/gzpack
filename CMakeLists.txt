@@ -15,7 +15,10 @@ target_link_libraries(gzcore PUBLIC ZLIB::ZLIB)
 
 add_executable(gzpack src/main.c)
 target_compile_definitions(gzpack PRIVATE APP_VERSION="${PROJECT_VERSION}")
-target_link_libraries(gzpack PRIVATE gzcore ${MHD_LIB} pthread)
+target_link_libraries(gzpack PRIVATE gzcore pthread)
+if(MHD_LIB)
+    target_link_libraries(gzpack PRIVATE ${MHD_LIB})
+endif()
 
 install(TARGETS gzpack RUNTIME DESTINATION bin)
 install(FILES packaging/gzpack.conf DESTINATION /etc/gzpack)
